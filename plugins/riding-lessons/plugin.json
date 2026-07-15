@@ -1,0 +1,10 @@
+{
+    "name": "Riding Lessons",
+    "slug": "riding-lessons",
+    "version": "0.1.0",
+    "description": "Lesson planning, per-lesson QR-bill invoicing and a daily swipe-review PWA for riding instructors.",
+    "author": "fizzers123",
+    "provider": "Plugins\\RidingLessons\\RidingLessonsServiceProvider",
+    "enabled": true,
+    "requires": []
+}
