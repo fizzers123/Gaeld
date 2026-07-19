@@ -1,0 +1,25 @@
+{
+    "name": "gaeld/riding-lessons",
+    "description": "Riding lesson planning, invoicing and daily review PWA for Gäld",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "minishlink/web-push": "^9.0"
+    },
+    "replace": {
+        "brick/math": "*",
+        "guzzlehttp/guzzle": "*",
+        "guzzlehttp/promises": "*",
+        "guzzlehttp/psr7": "*",
+        "psr/http-client": "*",
+        "psr/http-factory": "*",
+        "psr/http-message": "*",
+        "psr/clock": "*",
+        "ralouphie/getallheaders": "*",
+        "symfony/deprecation-contracts": "*",
+        "symfony/polyfill-php80": "*"
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

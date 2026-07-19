@@ -29,6 +29,7 @@ class LessonAppController extends Controller
             'bootstrap' => [
                 'userName' => $request->user()->name,
                 'timezone' => config('riding-lessons.timezone'),
+                'vapidPublicKey' => config('riding-lessons.vapid.public_key'),
             ],
         ]);
     }

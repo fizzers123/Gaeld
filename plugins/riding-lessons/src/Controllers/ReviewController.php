@@ -6,6 +6,7 @@ use App\Domains\Invoicing\Actions\FinalizeInvoiceAction;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Exceptions\InvalidInvoiceStateException;
 use App\Domains\Invoicing\Services\InvoiceMailerService;
+use App\Domains\Organizations\Services\CurrentOrganization;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -14,6 +15,7 @@ use Plugins\RidingLessons\Actions\ConfirmLessonAction;
 use Plugins\RidingLessons\Controllers\Concerns\PresentsLessons;
 use Plugins\RidingLessons\Exceptions\InvalidLessonStateException;
 use Plugins\RidingLessons\Models\Lesson;
+use Plugins\RidingLessons\Services\StreakService;
 
 /**
  * Endpoints backing the daily swipe review.
@@ -22,7 +24,7 @@ class ReviewController extends Controller
 {
     use PresentsLessons;
 
-    public function today(): JsonResponse
+    public function today(CurrentOrganization $currentOrg, StreakService $streaks): JsonResponse
     {
         $lessons = Lesson::query()
             ->awaitingReview()
@@ -32,6 +34,7 @@ class ReviewController extends Controller
 
         return response()->json([
             'lessons' => $lessons->map(fn (Lesson $lesson) => $this->lessonPayload($lesson)),
+            'streak' => $streaks->current($currentOrg->id()),
         ]);
     }
 

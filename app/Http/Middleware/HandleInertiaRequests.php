@@ -6,6 +6,7 @@ use App\Domains\Accounting\Models\FiscalYear;
 use App\Domains\Organizations\Services\CurrentOrganization;
 use App\Domains\Users\Models\User;
 use App\Support\FeatureFlag;
+use App\Support\PluginNav;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
@@ -36,6 +37,7 @@ class HandleInertiaRequests extends Middleware
             'translations' => fn () => trans('app'),
             'features' => fn () => $this->resolveFeatures(),
             'routeCapabilities' => fn () => $this->resolveRouteCapabilities(),
+            'pluginNav' => fn () => PluginNav::all(),
             'docsBaseUrl' => config('docs.base_url'),
             'docsRoutes' => config('docs.routes', []),
             'flash' => [

@@ -14,6 +14,8 @@ trait PresentsLessons
         return [
             'uuid' => $lesson->uuid,
             'title' => $lesson->displayName(),
+            // Raw title (nullable) — the edit form must not persist the display fallback.
+            'raw_title' => $lesson->title,
             'contact' => $lesson->contact ? [
                 'id' => $lesson->contact->id,
                 'name' => $lesson->contact->name,

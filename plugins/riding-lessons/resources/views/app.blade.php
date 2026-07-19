@@ -6,6 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#166534">
     <title>Reitstunde</title>
+    <link rel="manifest" href="/lessons/manifest.webmanifest">
+    <link rel="icon" href="/lessons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/lessons/icon.svg">
     @if ($assets['js'])
         @foreach ($assets['css'] as $css)
             <link rel="stylesheet" href="{{ $css }}">

@@ -1,0 +1,19 @@
+{
+    "name": "Reitstunde",
+    "short_name": "Reitstunde",
+    "description": "Dini Reitstunde: churz beurteile, Rechnig use — fertig.",
+    "start_url": "/lessons/app",
+    "scope": "/lessons/",
+    "display": "standalone",
+    "background_color": "#fafaf9",
+    "theme_color": "#166534",
+    "lang": "de-CH",
+    "icons": [
+        {
+            "src": "/lessons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}

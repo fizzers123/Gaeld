@@ -42,6 +42,9 @@ yarn-error.log
 # EE proprietary plugin — distributed via private GitLab repo, cloned on deploy
 /plugins/gaeld-ee/
 
+# Riding-lessons plugin: Vite build output (built via pnpm build inside plugins/riding-lessons/)
+/public/plugins/riding-lessons/
+
 # deploy.php holds real credentials / paths — only tracked on `production`.
 # On `main` and `develop` it stays gitignored; deploy.php.example is the template.
 # deploy.php

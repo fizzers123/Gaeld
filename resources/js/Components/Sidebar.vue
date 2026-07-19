@@ -203,6 +203,9 @@ const billingNav = computed(() =>
   features.value.saas ? [{ key: 'billing', href: '/billing', icon: CreditCard }] : []
 )
 
+// Links contributed by plugins (shared via HandleInertiaRequests).
+const pluginNav = computed(() => page.props.pluginNav ?? [])
+
 function isActive(href) {
   const currentPath = (page.url || '/').split('?')[0]
   if (href === '/') return currentPath === '/'
@@ -391,6 +394,32 @@ function isGroupActive(item) {
             <component :is="item.icon" class="h-4 w-4 shrink-0" />
             <span v-if="!collapsed">{{ t(item.key) }}</span>
           </Link>
+        </Tooltip>
+      </template>
+
+      <!-- Plugin links (plain anchors — plugin pages live outside the Inertia app) -->
+      <template v-if="pluginNav.length">
+        <div class="my-1 border-t border-[hsl(var(--sidebar-border))]" />
+        <Tooltip
+          v-for="item in pluginNav"
+          :key="item.href"
+          :content="collapsed ? item.label : ''"
+          side="right"
+        >
+          <a
+            :href="item.href"
+            :aria-label="collapsed ? item.label : undefined"
+            :aria-current="isActive(item.href) ? 'page' : undefined"
+            :class="[
+              'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+              isActive(item.href)
+                ? 'bg-[hsl(var(--accent))] text-[hsl(var(--accent-foreground))]'
+                : 'text-[hsl(var(--sidebar-foreground))] hover:bg-[hsl(var(--accent))] hover:text-[hsl(var(--accent-foreground))]',
+            ]"
+          >
+            <span class="flex h-4 w-4 shrink-0 items-center justify-center text-sm leading-none">{{ item.emoji }}</span>
+            <span v-if="!collapsed">{{ item.label }}</span>
+          </a>
         </Tooltip>
       </template>
     </nav>

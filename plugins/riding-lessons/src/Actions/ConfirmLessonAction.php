@@ -7,12 +7,15 @@ use Plugins\RidingLessons\Events\LessonConfirmed;
 use Plugins\RidingLessons\Exceptions\InvalidLessonStateException;
 use Plugins\RidingLessons\Jobs\CreateLessonInvoiceJob;
 use Plugins\RidingLessons\Models\Lesson;
+use Plugins\RidingLessons\Services\StreakService;
 
 /**
  * Confirms that a lesson took place and queues the draft invoice.
  */
 class ConfirmLessonAction
 {
+    public function __construct(private StreakService $streaks) {}
+
     public function execute(Lesson $lesson): Lesson
     {
         if (! $lesson->isReviewable()) {
@@ -29,6 +32,8 @@ class ConfirmLessonAction
         if ($lesson->contact_id && (float) $lesson->price > 0) {
             CreateLessonInvoiceJob::dispatch($lesson->id);
         }
+
+        $this->streaks->recordReview($lesson);
 
         LessonConfirmed::dispatch($lesson);
 
